@@ -1,0 +1,24 @@
+---
+title: "Project A"
+author: Bart Nijland
+format: gfm
+date: 2026-06-04
+---
+
+```{python}
+%pip install nilearn
+
+```
+
+```{python}
+import pandas as pd
+import nilearn as nl
+```
+
+```{python}
+df = pd.read_csv("fcon1000_tr.csv")
+df.shape
+df.describe()
+nl.plot_connectome(df.corr(), figure=(10, 10), labels=df.columns, vmax=1.0, vmin=-1.0, cmap="RdBu_r")
+```
+
